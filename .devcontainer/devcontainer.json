@@ -5,7 +5,7 @@
     "dockerfile": "Dockerfile",
     "args": {
       "POETRY_VERSION": "2.5.3",
-      "VARIANT": "3.12"
+      "VARIANT": "3.15"
     }
   },
   "remoteEnv": {
