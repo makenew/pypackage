@@ -243,7 +243,9 @@ This may be done on the web or using the `GitHub CLI`_ with
 GitHub Actions
 --------------
 
-*GitHub Actions should already be configured: this section is for reference only.*
+GitHub Actions dependencies are pinned in the `Actions lockfile`_.
+
+.. _Actions lockfile: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
 
 The following repository secrets must be set on GitHub Actions.
 

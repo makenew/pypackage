@@ -30,7 +30,7 @@ jobs:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.GPG_PASSPHRASE }}
       - name: Setup
-        uses: ./.github/actions/setup
+        uses: $/.github/actions/setup
       - name: Cut ${{ github.event.inputs.version }} version
         run: |
           poetry version "${{ github.event.inputs.version }}"
