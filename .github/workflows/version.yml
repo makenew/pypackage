@@ -35,3 +35,17 @@ jobs:
         run: |
           poetry version "${{ github.event.inputs.version }}"
           make version
+        # Add a Git note to the release commit so semantic-release can manage prereleases.
+      - name: Record prerelease channel
+        run: |
+          tag="v$(poetry version --short)"
+          case "$(poetry version --short)" in
+            *.*.*a[0-9]*) channel=alpha ;;
+            *.*.*b[0-9]*) channel=beta ;;
+            *.*.*rc[0-9]*) channel=rc ;;
+            *) echo "Stable release, no channel note required."; exit 0 ;;
+          esac
+          git notes --ref "semantic-release-$tag" add --force \
+            --message "{\"channels\":[\"$channel\"]}" "$tag^{commit}"
+          git push origin "refs/notes/semantic-release-$tag"
+          echo "Recorded $tag on the '$channel' channel."

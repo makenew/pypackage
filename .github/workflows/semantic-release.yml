@@ -25,6 +25,23 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Mirror prerelease tags as semver
+        run: |
+          # Without a local SemVer tag, semantic-release skips v3.0.0b1 and tries
+          # to release v3.0.0-beta.1 again instead of advancing to beta.2.
+          for tag in $(git tag --list 'v*'); do
+            semver="$(
+              printf '%s' "${tag#v}" | sed -E \
+                -e 's/^([0-9]+\.[0-9]+\.[0-9]+)a([0-9]+)$/\1-alpha.\2/' \
+                -e 's/^([0-9]+\.[0-9]+\.[0-9]+)b([0-9]+)$/\1-beta.\2/' \
+                -e 's/^([0-9]+\.[0-9]+\.[0-9]+)rc([0-9]+)$/\1-rc.\2/'
+            )"
+            if [ "$semver" = "${tag#v}" ]; then
+              continue
+            fi
+            git tag --force "v$semver" "$tag^{commit}"
+            echo "Created SemVer tag 'v$semver' for release '$tag'."
+          done
       - name: Semantic release
         id: release
         uses: cycjimmy/semantic-release-action@v8
