@@ -20,7 +20,7 @@ runs:
   using: composite
   steps:
     - name: Setup Poetry cache on Linux
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       if: runner.os == 'Linux'
       with:
         key: poetry-${{ inputs.poetry_version }}-${{ inputs.python_version }}-${{ runner.os }}-${{ runner.arch }}
@@ -28,7 +28,7 @@ runs:
           ~/.local/bin
           ~/.local/share/pypoetry
     - name: Setup Poetry cache on macOS
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       if: runner.os == 'macOS'
       with:
         key: poetry-${{ inputs.poetry_version }}-${{ inputs.python_version }}-${{ runner.os }}-${{ runner.arch }}
@@ -37,15 +37,15 @@ runs:
           ~/.local/share/pypoetry
           ~/Library/Application Support/pypoetry
     - name: Setup Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ inputs.python_version }}
     - name: Setup Poetry
-      uses: Gr1N/setup-poetry@v9
+      uses: Gr1N/setup-poetry@v10
       with:
         poetry-version: ${{ inputs.poetry_version }}
     - name: Setup Python with cache
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       if: inputs.install_dependencies == 'true'
       with:
         cache: poetry
