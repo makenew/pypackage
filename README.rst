@@ -177,7 +177,7 @@ Clone the project with
 Requirements
 ~~~~~~~~~~~~
 
-You will need `Python 3`_ and Poetry_.
+You will need `Python 3`_ and Poetry_ 2.5 or later.
 
 Install the development dependencies with
 
@@ -185,7 +185,7 @@ Install the development dependencies with
 
     $ poetry install
 
-.. _Poetry: https://poetry.eustace.io/
+.. _Poetry: https://python-poetry.org/
 .. _Python 3: https://www.python.org/
 
 Tests

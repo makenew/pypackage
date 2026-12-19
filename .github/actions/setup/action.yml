@@ -10,7 +10,7 @@ inputs:
   poetry_version:
     description: The Poetry version.
     required: false
-    default: '1.8.2'
+    default: '2.5.3'
   install_dependencies:
     description: Install dependencies.
     required: false
@@ -57,4 +57,4 @@ runs:
     - name: Install dependencies
       if: inputs.install_dependencies == 'true'
       shell: bash
-      run: poetry install --sync
+      run: poetry sync
