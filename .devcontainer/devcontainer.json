@@ -12,12 +12,16 @@
     "POETRY_VIRTUALENVS_IN_PROJECT": "true",
     "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin:${containerWorkspaceFolder}/.venv/bin"
   },
-  "extensions": [
-    "ms-vsliveshare.vsliveshare",
-    "ms-python.python",
-    "charliermarsh.ruff",
-    "EditorConfig.EditorConfig"
-  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vsliveshare.vsliveshare",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "EditorConfig.EditorConfig"
+      ]
+    }
+  },
   "postCreateCommand": "poetry install",
   "remoteUser": "vscode"
 }
