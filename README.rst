@@ -71,7 +71,7 @@ Bootstrapping a New Project
    remove the git remote, remove upstream tags,
    and stage changes for commit.
 
-4. Create the required GitHub repository secrets
+4. Set up `PyPI Trusted Publishing`_ and the GitHub repository secrets.
 5. Review, commit, and push the changes to GitHub with
 
    ::
@@ -245,18 +245,20 @@ GitHub Actions dependencies are pinned in the `Actions lockfile`_.
 
 .. _Actions lockfile: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
 
-The following repository secrets must be set on GitHub Actions.
+PyPI Trusted Publishing
+~~~~~~~~~~~~~~~~~~~~~~~
 
-- ``PYPI_API_TOKEN``: API token for publishing on PyPI.
+Add a `trusted publisher`_ on PyPI using your GitHub owner and repository, the
+``publish.yml`` workflow, and the ``pypi`` environment. For a new package,
+add a pending publisher before the first release.
 
-These must be set manually.
+.. _trusted publisher: https://docs.pypi.org/trusted-publishers/
 
 Secrets for Optional GitHub Actions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The version, format, generate, and semantic-release GitHub actions
-require a user with write access to the repository
-including access to read and write packages.
+require a user with write access to the repository.
 Set these additional secrets to enable the action:
 
 - ``GH_TOKEN``: A personal access token for the user.

@@ -47,9 +47,19 @@ jobs:
           body_path: ${{ github.workspace }}/${{ steps.changelog.outputs.outfile }}
   pypi:
     name: PyPI
-    uses: ./.github/workflows/_publish.yml
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: build
-    with:
-      artifact_name: ${{ needs.build.outputs.artifact_name }}
-    secrets:
-      registry_token: ${{ secrets.PYPI_API_TOKEN }}
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: dist/
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true

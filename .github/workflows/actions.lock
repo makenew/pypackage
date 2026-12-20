@@ -9,12 +9,6 @@ workflows:
         - 'actions/setup-python@v7'
         - 'actions/upload-artifact@v7'
         - 'gr1n/setup-poetry@v10'
-    '.github/workflows/_publish.yml':
-        - 'actions/cache@v6'
-        - 'actions/checkout@v7'
-        - 'actions/download-artifact@v8'
-        - 'actions/setup-python@v7'
-        - 'gr1n/setup-poetry@v10'
     '.github/workflows/check.yml':
         - 'actions/cache@v6'
         - 'actions/checkout@v7'
@@ -38,6 +32,7 @@ workflows:
     '.github/workflows/publish.yml':
         - 'actions/checkout@v7'
         - 'actions/download-artifact@v8'
+        - 'pypa/gh-action-pypi-publish@release/v1'
         - 'softprops/action-gh-release@v3'
     '.github/workflows/semantic-release.yml':
         - 'actions/checkout@v7'
@@ -64,6 +59,11 @@ dependencies:
         commit: 'sha1-9000827ccba6bdab643e8b6fd33ac0654aef8333'
         owner_id: 44036562
         repo_id: 192626254
+    'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405':
+        ref: 'v6.2.0'
+        commit: 'sha1-a309ff8b426b58ec0e2a45f0f869d46889d02405'
+        owner_id: 44036562
+        repo_id: 192625525
     'actions/setup-python@v7':
         ref: 'v7'
         commit: 'sha1-6d4fd22b20465ccc0f7354476588e8df7c9ca0e0'
@@ -89,6 +89,13 @@ dependencies:
         commit: 'sha1-a05ec55cc26a7270e246efc79ee3ce1bcd6814a0'
         owner_id: 1087619
         repo_id: 231608392
+    'pypa/gh-action-pypi-publish@release/v1':
+        ref: 'release/v1'
+        commit: 'sha1-7245906fb61fa33a13554f9d5fb856fe61758086'
+        owner_id: 647025
+        repo_id: 178055147
+        uses:
+            - 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405'
     'softprops/action-gh-release@v3':
         ref: 'v3'
         commit: 'sha1-76df9a0d4636bcedaa4271df5a97749b18adabf5'
