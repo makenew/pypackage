@@ -4,7 +4,7 @@ Python Package Skeleton
 |PyPI| |GitHub Actions|
 
 .. |PyPI| image:: https://img.shields.io/pypi/v/makenew-pypackage.svg
-   :target: https://pypi.python.org/pypi/makenew-pypackage
+   :target: https://pypi.org/project/makenew-pypackage/
    :alt: PyPI
 .. |GitHub Actions| image:: https://github.com/makenew/pypackage/actions/workflows/check.yml/badge.svg
    :target: https://github.com/makenew/pypackage/actions/workflows/check.yml
@@ -36,7 +36,7 @@ Features
 .. _EditorConfig: https://editorconfig.org/
 .. _GitHub Codespaces: https://github.com/features/codespaces
 .. _Keep a CHANGELOG: https://keepachangelog.com/
-.. _PyPI: https://pypi.python.org/pypi
+.. _PyPI: https://pypi.org/
 .. _Ruff: https://github.com/astral-sh/ruff
 .. _Shields.io: https://shields.io/
 .. __: https://semantic-release.gitbook.io/semantic-release/
@@ -137,8 +137,8 @@ Install it with
 
     $ poetry add makenew-pypackage
 
-.. _makenew-pypackage: https://pypi.python.org/pypi/makenew-pypackage
-.. _Python Package Index (PyPI): https://pypi.python.org/
+.. _makenew-pypackage: https://pypi.org/project/makenew-pypackage/
+.. _Python Package Index (PyPI): https://pypi.org/
 
 Development and Testing
 -----------------------
