@@ -57,7 +57,7 @@ jobs:
     with:
       python_version: ${{ matrix.python }}
       runs_on: ${{ matrix.os }}
-      upload_artifact: ${{ matrix.python == '3.14' && matrix.os == 'ubuntu-latest' }}
+      upload_artifact: 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -105,7 +105,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v8
         with:
-          name: ${{ needs.build.outputs.artifact_name }}
+          name: build-${{ github.sha }}-${{ matrix.os }}-${{ matrix.python }}
           path: .
       - name: Find wheels
         uses: tj-actions/glob@v22

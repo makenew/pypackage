@@ -22,7 +22,7 @@ on:
     outputs:
       artifact_name:
         description: The artifact name.
-        value: build-${{ github.sha }}
+        value: build-${{ github.sha }}-${{ inputs.runs_on }}-${{ inputs.python_version }}
 
 jobs:
   build:
@@ -42,6 +42,6 @@ jobs:
         uses: actions/upload-artifact@v7
         if: inputs.upload_artifact == 'true'
         with:
-          name: build-${{ github.sha }}
+          name: build-${{ github.sha }}-${{ inputs.runs_on }}-${{ inputs.python_version }}
           if-no-files-found: error
           path: dist/
