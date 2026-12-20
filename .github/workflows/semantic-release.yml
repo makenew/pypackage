@@ -20,6 +20,8 @@ concurrency:
 jobs:
   semantic:
     name: Determine version
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
