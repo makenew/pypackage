@@ -10,10 +10,13 @@
   },
   "remoteEnv": {
     "POETRY_VIRTUALENVS_IN_PROJECT": "true",
-    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin:${containerWorkspaceFolder}/.venv/bin"
+    "PATH": "${containerWorkspaceFolder}/.venv/bin:/home/vscode/.local/bin:${containerEnv:PATH}"
   },
   "customizations": {
     "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+      },
       "extensions": [
         "ms-vsliveshare.vsliveshare",
         "ms-python.python",
