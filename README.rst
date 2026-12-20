@@ -26,7 +26,6 @@ Features
 - Secure dependency management with Poetry_.
 - Extremely fast Python linting and code formatting with Ruff_.
 - pytest_ helps you write better programs.
-- Code coverage reporting with Codecov_.
 - Fully automated version management and package publishing with semantic-release__.
 - Continuous checks and tests with `GitHub Actions`__.
 - `Keep a CHANGELOG`_.
@@ -34,7 +33,6 @@ Features
 - Badges from Shields.io_.
 - Start coding instantly with `GitHub Codespaces`_.
 
-.. _Codecov: https://codecov.io/
 .. _EditorConfig: https://editorconfig.org/
 .. _GitHub Codespaces: https://github.com/features/codespaces
 .. _Keep a CHANGELOG: https://keepachangelog.com/
