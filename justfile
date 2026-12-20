@@ -2,7 +2,7 @@ default: build
 
 @build:
     uv build --clear
-    uvx twine check --strict ./dist/*
+    uv run twine check --strict ./dist/*
 
 @format:
     uv run ruff check --fix
