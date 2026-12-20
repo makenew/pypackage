@@ -31,7 +31,7 @@ jobs:
           name: ${{ inputs.artifact_name }}
           path: dist/
       - name: Publish
-        run: poetry publish --skip-existing -u $USERNAME -p $PASSWORD
+        run: poetry publish --skip-existing -u "$USERNAME" -p "$PASSWORD"
         env:
           USERNAME: __token__
           PASSWORD: ${{ secrets.registry_token }}

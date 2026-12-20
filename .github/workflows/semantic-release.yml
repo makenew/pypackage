@@ -59,7 +59,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Release version ${{ needs.semantic.outputs.new_release_version }} on ${{ github.ref_name }}
-        run: gh workflow run version.yml --raw-field version=$VERSION --ref $BRANCH
+        run: gh workflow run version.yml --raw-field version="$VERSION" --ref "$BRANCH"
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           VERSION: ${{ needs.semantic.outputs.new_release_version }}
