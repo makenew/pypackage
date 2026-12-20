@@ -17,7 +17,7 @@ test:
 	@poetry run pytest --cov=./makenew_pypackage
 
 watch:
-	@poetry run ptw
+	@poetry run watchfiles --filter python "pytest --testmon"
 
 version:
 	@git add pyproject.toml
