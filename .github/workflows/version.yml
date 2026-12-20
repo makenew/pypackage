@@ -33,8 +33,10 @@ jobs:
         uses: $/.github/actions/setup
       - name: Cut ${{ github.event.inputs.version }} version
         run: |
-          poetry version "${{ github.event.inputs.version }}"
+          poetry version -- "$VERSION"
           make version
+        env:
+          VERSION: ${{ github.event.inputs.version }}
         # Add a Git note to the release commit so semantic-release can manage prereleases.
       - name: Record prerelease channel
         run: |
