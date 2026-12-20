@@ -1,6 +1,6 @@
 [project]
 name = "makenew-pypackage"
-version = "5.6.0"
+version = "6.0.0"
 description = "Package skeleton for a Python module."
 authors = [{ name = "Evan Sosenko", email = "razorx@evansosenko.com" }]
 license = "MIT"
