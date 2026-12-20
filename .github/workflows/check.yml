@@ -57,7 +57,6 @@ jobs:
     with:
       python_version: ${{ matrix.python }}
       runs_on: ${{ matrix.os }}
-      upload_artifact: 'true'
     strategy:
       fail-fast: false
       matrix:

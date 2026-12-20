@@ -14,11 +14,6 @@ on:
         type: string
         required: false
         default: ubuntu-latest
-      upload_artifact:
-        description: Upload the built artifact.
-        type: string
-        required: false
-        default: 'false'
     outputs:
       artifact_name:
         description: The artifact name.
@@ -40,7 +35,6 @@ jobs:
         run: just build
       - name: Upload artifact
         uses: actions/upload-artifact@v7
-        if: inputs.upload_artifact == 'true'
         with:
           name: build-${{ github.sha }}-${{ inputs.runs_on }}-${{ inputs.python_version }}
           if-no-files-found: error
