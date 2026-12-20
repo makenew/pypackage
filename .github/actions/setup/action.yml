@@ -19,6 +19,10 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Setup just
+      uses: extractions/setup-just@v4
+      with:
+        just-version: '1'
     - name: Setup Poetry cache on Linux
       uses: actions/cache@v6
       if: runner.os == 'Linux'

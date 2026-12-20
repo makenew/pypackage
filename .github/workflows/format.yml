@@ -30,7 +30,7 @@ jobs:
       - name: Setup
         uses: $/.github/actions/setup
       - name: Format
-        run: make format
+        run: just format
       - name: Commit
         uses: stefanzweifel/git-auto-commit-action@v7
         if: always()

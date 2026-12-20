@@ -24,6 +24,7 @@ Features
 
 - Publishing to PyPI_.
 - Secure dependency management with Poetry_.
+- Run development tasks with just_.
 - Extremely fast Python linting and code formatting with Ruff_.
 - pytest_ helps you write better programs.
 - Fully automated version management and package publishing with semantic-release__.
@@ -88,7 +89,7 @@ Bootstrapping a New Project
 
      $ poetry install
      $ poetry version patch
-     $ make version
+     $ just version
 
 Updating
 ~~~~~~~~
@@ -156,9 +157,9 @@ Run each command below in a separate terminal window:
 
 ::
 
-    $ make watch
+    $ just watch
 
-Primary development tasks are defined in the `Makefile`.
+Primary development tasks are defined in the ``justfile``.
 
 Source Code
 ~~~~~~~~~~~
@@ -175,7 +176,7 @@ Clone the project with
 Requirements
 ~~~~~~~~~~~~
 
-You will need `Python 3`_ and Poetry_ 2.5 or later.
+You will need `Python 3`_, Poetry_ 2.5 or later, and just_.
 
 Install the development dependencies with
 
@@ -185,6 +186,7 @@ Install the development dependencies with
 
 .. _Poetry: https://python-poetry.org/
 .. _Python 3: https://www.python.org/
+.. _just: https://just.systems/
 
 Tests
 ~~~~~
@@ -193,20 +195,20 @@ Lint code with
 
 ::
 
-    $ make lint
+    $ just lint
 
 
 Run tests with
 
 ::
 
-    $ make test
+    $ just test
 
 Run tests on changes with
 
 ::
 
-    $ make watch
+    $ just watch
 
 Publishing
 ~~~~~~~~~~

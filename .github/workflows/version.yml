@@ -34,7 +34,7 @@ jobs:
       - name: Cut ${{ github.event.inputs.version }} version
         run: |
           poetry version -- "$VERSION"
-          make version
+          just version
         env:
           VERSION: ${{ github.event.inputs.version }}
         # Add a Git note to the release commit so semantic-release can manage prereleases.

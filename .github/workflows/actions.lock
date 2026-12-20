@@ -8,18 +8,21 @@ workflows:
         - 'actions/checkout@v7'
         - 'actions/setup-python@v7'
         - 'actions/upload-artifact@v7'
+        - 'extractions/setup-just@v4'
         - 'gr1n/setup-poetry@v10'
     '.github/workflows/check.yml':
         - 'actions/cache@v6'
         - 'actions/checkout@v7'
         - 'actions/download-artifact@v8'
         - 'actions/setup-python@v7'
+        - 'extractions/setup-just@v4'
         - 'gr1n/setup-poetry@v10'
     '.github/workflows/format.yml':
         - 'actions/cache@v6'
         - 'actions/checkout@v7'
         - 'actions/setup-python@v7'
         - 'crazy-max/ghaction-import-gpg@v7'
+        - 'extractions/setup-just@v4'
         - 'gr1n/setup-poetry@v10'
         - 'stefanzweifel/git-auto-commit-action@v7'
     '.github/workflows/generate.yml':
@@ -27,6 +30,7 @@ workflows:
         - 'actions/checkout@v7'
         - 'actions/setup-python@v7'
         - 'crazy-max/ghaction-import-gpg@v7'
+        - 'extractions/setup-just@v4'
         - 'gr1n/setup-poetry@v10'
         - 'stefanzweifel/git-auto-commit-action@v7'
     '.github/workflows/publish.yml':
@@ -42,6 +46,7 @@ workflows:
         - 'actions/checkout@v7'
         - 'actions/setup-python@v7'
         - 'crazy-max/ghaction-import-gpg@v7'
+        - 'extractions/setup-just@v4'
         - 'gr1n/setup-poetry@v10'
 dependencies:
     'actions/cache@v6':
@@ -84,6 +89,18 @@ dependencies:
         commit: 'sha1-ad51787758d9654d5a75150a89a6fa9b3ccef95e'
         owner_id: 19383787
         repo_id: 215775505
+    'extractions/setup-crate@0551596312d4008a6dfbc4d3c38fa20eaef46d2d':
+        ref: 'v2.0.0'
+        commit: 'sha1-0551596312d4008a6dfbc4d3c38fa20eaef46d2d'
+        owner_id: 64203070
+        repo_id: 341105718
+    'extractions/setup-just@v4':
+        ref: 'v4'
+        commit: 'sha1-53165ef7e734c5c07cb06b3c8e7b647c5aa16db3'
+        owner_id: 64203070
+        repo_id: 258510356
+        uses:
+            - 'extractions/setup-crate@0551596312d4008a6dfbc4d3c38fa20eaef46d2d'
     'gr1n/setup-poetry@v10':
         ref: 'v10'
         commit: 'sha1-a05ec55cc26a7270e246efc79ee3ce1bcd6814a0'
