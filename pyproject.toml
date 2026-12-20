@@ -13,8 +13,8 @@ exclude = ["**/*_test.py"]
 python = "^3.11.0"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.1.1"
-pytest-cov = "^5.0.0"
+pytest = "^9.2.0"
+pytest-cov = "^7.1.0"
 pytest-testmon = "^2.4.2"
 rstcheck = "^6.3.1"
 ruff = "^0.4.8"
