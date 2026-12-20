@@ -1,6 +1,6 @@
 ARG VARIANT="3"
 
-FROM mcr.microsoft.com/vscode/devcontainers/python:${VARIANT}
+FROM mcr.microsoft.com/devcontainers/python:${VARIANT}
 
 ARG POETRY_VERSION="2.5.3"
 ARG POETRY_SRC="https://install.python-poetry.org"
