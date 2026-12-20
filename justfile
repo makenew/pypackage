@@ -1,26 +1,25 @@
 default: build
 
 @build:
-    rm -rf dist
-    poetry build
+    uv build --clear
 
 @format:
-    poetry run ruff check --fix
-    poetry run ruff format
+    uv run ruff check --fix
+    uv run ruff format
 
 @lint:
-    poetry run ruff check
-    poetry run ruff format --check
-    poetry run rstcheck README.rst
+    uv run ruff check
+    uv run ruff format --check
+    uv run rstcheck README.rst
 
 @test:
-    poetry run pytest --cov=./makenew_pypackage
+    uv run pytest --cov=./makenew_pypackage
 
 @watch:
-    poetry run watchfiles --filter python --ignore-paths tmp "pytest --testmon"
+    uv run watchfiles --filter python --ignore-paths tmp "pytest --testmon"
 
 @version:
-    git add pyproject.toml
-    git commit --message "$(poetry version --short)"
-    git tag --sign "v$(poetry version --short)" --message "$(poetry version --short)"
+    git add pyproject.toml uv.lock
+    git commit --message "$(uv version --short)"
+    git tag --sign "v$(uv version --short)" --message "$(uv version --short)"
     git push --follow-tags

@@ -23,7 +23,7 @@ Features
 ~~~~~~~~
 
 - Publishing to PyPI_.
-- Secure dependency management with Poetry_.
+- Extremely fast Python package and project management with uv_.
 - Run development tasks with just_.
 - Extremely fast Python linting and code formatting with Ruff_.
 - pytest_ helps you write better programs.
@@ -87,8 +87,8 @@ Bootstrapping a New Project
 
    ::
 
-     $ poetry install
-     $ poetry version patch
+     $ uv sync
+     $ uv version --bump patch
      $ just version
 
 Updating
@@ -136,7 +136,7 @@ Install it with
 
 ::
 
-    $ poetry add makenew-pypackage
+    $ uv add makenew-pypackage
 
 .. _makenew-pypackage: https://pypi.org/project/makenew-pypackage/
 .. _Python Package Index (PyPI): https://pypi.org/
@@ -151,7 +151,7 @@ Quickstart
 
     $ git clone https://github.com/makenew/pypackage.git
     $ cd pypackage
-    $ poetry install
+    $ uv sync
 
 Run each command below in a separate terminal window:
 
@@ -176,15 +176,15 @@ Clone the project with
 Requirements
 ~~~~~~~~~~~~
 
-You will need `Python 3`_, Poetry_ 2.5 or later, and just_.
+You will need `Python 3`_, uv_, and just_.
 
 Install the development dependencies with
 
 ::
 
-    $ poetry install
+    $ uv sync
 
-.. _Poetry: https://python-poetry.org/
+.. _uv: https://docs.astral.sh/uv/
 .. _Python 3: https://www.python.org/
 .. _just: https://just.systems/
 
@@ -213,7 +213,7 @@ Run tests on changes with
 Publishing
 ~~~~~~~~~~
 
-New versions are created with `poetry version`_.
+New versions are created with `uv version`_.
 
 Automatic
 ^^^^^^^^^
@@ -228,7 +228,7 @@ Manual
 ^^^^^^
 
 Publish a new version by triggering a `version workflow_dispatch on GitHub Actions`_.
-The `version` input will be passed as the first argument to `poetry version`_.
+Set the `version` input to an explicit version or to ``major``, ``minor``, or ``patch``.
 
 This may be done on the web or using the `GitHub CLI`_ with
 
@@ -236,7 +236,7 @@ This may be done on the web or using the `GitHub CLI`_ with
 
     $ gh workflow run version.yml --raw-field version=<version>
 
-.. _Poetry version: https://python-poetry.org/docs/cli/#version
+.. _uv version: https://docs.astral.sh/uv/reference/cli/#uv-version
 .. _GitHub CLI: https://cli.github.com/
 .. _version workflow_dispatch on GitHub Actions: https://github.com/makenew/pypackage/actions?query=workflow%3Aversion
 

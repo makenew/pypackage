@@ -31,8 +31,8 @@ jobs:
         uses: $/.github/actions/setup
         with:
           install_dependencies: 'false'
-      - name: Normalize poetry.lock
-        run: poetry lock
+      - name: Normalize uv.lock
+        run: uv lock
       - name: Commit
         uses: stefanzweifel/git-auto-commit-action@v7
         with:

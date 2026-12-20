@@ -4,12 +4,11 @@
   "build": {
     "dockerfile": "Dockerfile",
     "args": {
-      "POETRY_VERSION": "2.5.3",
+      "UV_VERSION": "0.14.0",
       "VARIANT": "3.15"
     }
   },
   "remoteEnv": {
-    "POETRY_VIRTUALENVS_IN_PROJECT": "true",
     "PATH": "${containerWorkspaceFolder}/.venv/bin:/home/vscode/.local/bin:${containerEnv:PATH}"
   },
   "customizations": {
@@ -27,6 +26,6 @@
       ]
     }
   },
-  "postCreateCommand": "poetry install",
+  "postCreateCommand": "uv sync --locked",
   "remoteUser": "vscode"
 }

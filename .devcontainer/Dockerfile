@@ -2,8 +2,7 @@ ARG VARIANT="3"
 
 FROM mcr.microsoft.com/devcontainers/python:${VARIANT}
 
-ARG POETRY_VERSION="2.5.3"
-ARG POETRY_SRC="https://install.python-poetry.org"
+ARG UV_VERSION="0.14.0"
 
 RUN apt-get update \
  && apt-get install --yes --no-install-recommends just \
@@ -12,9 +11,9 @@ RUN apt-get update \
 USER vscode
 WORKDIR /home/vscode
 
-RUN curl -fsSL -o install-poetry.py "${POETRY_SRC}" \
- && python install-poetry.py --version "$POETRY_VERSION" \
- && rm install-poetry.py
+RUN curl --fail --silent --show-error --location --output install-uv.sh "https://astral.sh/uv/${UV_VERSION}/install.sh" \
+ && UV_NO_MODIFY_PATH=1 sh install-uv.sh \
+ && rm install-uv.sh
 
 RUN mkdir -p .config/git \
  && echo ".vscode/*" >> .config/git/ignore \

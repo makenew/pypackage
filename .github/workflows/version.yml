@@ -33,15 +33,18 @@ jobs:
         uses: $/.github/actions/setup
       - name: Cut ${{ github.event.inputs.version }} version
         run: |
-          poetry version -- "$VERSION"
+          case "$VERSION" in
+            major|minor|patch) uv version --no-sync --bump "$VERSION" ;;
+            *) uv version --no-sync -- "$VERSION" ;;
+          esac
           just version
         env:
           VERSION: ${{ github.event.inputs.version }}
         # Add a Git note to the release commit so semantic-release can manage prereleases.
       - name: Record prerelease channel
         run: |
-          tag="v$(poetry version --short)"
-          case "$(poetry version --short)" in
+          tag="v$(uv version --short)"
+          case "$(uv version --short)" in
             *.*.*a[0-9]*) channel=alpha ;;
             *.*.*b[0-9]*) channel=beta ;;
             *.*.*rc[0-9]*) channel=rc ;;

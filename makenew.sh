@@ -39,7 +39,8 @@ stage_env () {
   git rm -f makenew.sh
   echo
   echo 'Staging changes.'
-  git checkout poetry.lock
+  git checkout uv.lock
+  uv lock
   git add --all
   echo
   echo 'Done!'
@@ -88,7 +89,7 @@ makenew () {
   echo 'Replacing boilerplate.'
 }
 
-check_env 'git read sed xargs'
+check_env 'git read sed uv xargs'
 makenew
 stage_env
 exit
