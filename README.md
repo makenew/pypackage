@@ -7,6 +7,8 @@ Package skeleton for a Python module.
 
 ## Description
 
+<!-- makenew:start -->
+
 Bootstrap a new [Python] package in less than a minute.
 
 ### Features
@@ -106,6 +108,8 @@ The actual changes for this project are documented in the commit history
 and summarized under [Releases].
 
 [Releases]: https://github.com/makenew/pypackage/releases
+
+<!-- makenew:end -->
 
 ## Installation
 

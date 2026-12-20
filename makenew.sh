@@ -1,88 +1,112 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
-set -e
-set -u
+set -eu
+set -o pipefail
 
-find_replace () {
-  git grep --cached -Il '' | xargs sed -i.sedbak -e "$1"
-  find . -name "*.sedbak" -exec rm {} \;
-}
-
-sed_insert () {
-  sed -i.sedbak -e "$2\\"$'\n'"$3"$'\n' $1
-  rm $1.sedbak
-}
-
-sed_delete () {
-  sed -i.sedbak -e "$2" $1
-  rm $1.sedbak
+fail () {
+  echo "$1" >&2
+  exit 1
 }
 
 check_env () {
-  test -d .git || (echo 'This is not a Git repository. Exiting.' && exit 1)
-  for cmd in ${1}; do
-    command -v ${cmd} >/dev/null 2>&1 || \
-      (echo "Could not find '$cmd' which is required to continue." && exit 2)
+  for cmd in git sed uv; do
+    command -v "$cmd" >/dev/null || fail "Could not find '$cmd'."
   done
+  [[ -d .git ]] || fail 'Run this script from the root of a fresh clone.'
+  [[ -z $(git status --porcelain) ]] || fail 'Commit or stash your changes first.'
+  git remote get-url origin >/dev/null || fail 'Expected an origin remote.'
+  if [[ $(sed -En 's/^<!-- makenew:(start|end) -->.*/\1/p' README.md) != $'start\nend' ]]; then
+    fail 'Expected one pair of makenew markers in README.md.'
+  fi
+  uv lock --check
   echo
   echo 'Ready to bootstrap your new project!'
   echo
 }
 
 stage_env () {
+  uv lock
   echo
   echo 'Removing origin and tags.'
-  git tag | xargs git tag -d
-  git branch --unset-upstream
+  git for-each-ref --format='delete %(refname)' refs/tags | git update-ref --stdin
   git remote rm origin
   echo
-  git rm -f makenew.sh
+  git rm makenew.sh .gitattributes
   echo
   echo 'Staging changes.'
-  git checkout uv.lock
-  uv lock
-  git add --all
+  git add --update
   echo
   echo 'Done!'
   echo
+}
+
+replace () {
+  local file=$1
+  shift
+  [[ ! -e $file.sedbak ]] || fail "Backup already exists: $file.sedbak"
+  sed -i.sedbak "$@" "./$file"
+  rm "./$file.sedbak"
+}
+
+escape () {
+  printf '%s\n' "$1" | sed 's/[\\&|]/\\&/g'
+}
+
+escape_string () {
+  printf '%s\n' "$1" | sed 's/[\\"]/\\&/g; s/[\\&|]/\\&/g'
 }
 
 makenew () {
   echo 'Answer all prompts.'
   echo 'There are no defaults.'
   echo 'Example values are shown in parentheses.'
-  read -p '> Package title (My Package): ' mk_title
-  read -p '> Package name (my-package): ' mk_slug
-  read -p '> Module name (my_package): ' mk_module
-  read -p '> Package description: ' mk_description
-  read -p '> Author name (Linus Torvalds): ' mk_author
-  read -p '> Author email (linus@example.com): ' mk_email
-  read -p '> GitHub user or organization name (my-user): ' mk_user
-  read -p '> GitHub repository name (my-repo): ' mk_repo
+  read -r -p '> Package title (My Package): ' mk_title
+  read -r -p '> Package name (my-package): ' mk_slug
+  read -r -p '> Module name (my_package): ' mk_module
+  read -r -p '> Package description: ' mk_description
+  read -r -p '> Author name (Linus Torvalds): ' mk_author
+  read -r -p '> Author email (linus@example.com): ' mk_email
+  read -r -p '> GitHub user or organization name (my-user): ' mk_user
+  read -r -p '> GitHub repository name (my-repo): ' mk_repo
 
-  sed_delete README.md '10,108d'
-  sed_insert README.md '10i' 'TODO'
-
-  old_title="Python Package Skeleton"
-
-  find_replace "s/^version = \".*/version = \"0.0.0\"/g"
-  find_replace "s/current_version = .*/current_version = 0.0.0/g"
-  find_replace "s/${old_title}/${mk_title}/g"
-  find_replace "s/Package skeleton for a Python module\./${mk_description}/g"
-  find_replace "s/2026 Evan Sosenko/2026 ${mk_author}/g"
-  find_replace "s/Evan Sosenko/${mk_author}/g"
-  find_replace "s/razorx@evansosenko\.com/${mk_email}/g"
-  find_replace "s/makenew\/pypackage/${mk_user}\/${mk_repo}/g"
-  find_replace "s/makenew-pypackage/${mk_slug}/g"
-  find_replace "s/makenew_pypackage/${mk_module}/g"
-
-  git mv makenew_pypackage ${mk_module}
+  [[ -n $mk_title && -n $mk_description && -n $mk_author ]] || fail 'Title, description, and author are required.'
+  [[ $mk_slug =~ ^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$ ]] || fail 'Invalid package name.'
+  [[ $mk_module =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]] || fail 'Invalid module name.'
+  [[ ! -e $mk_module ]] || fail "A file or directory named '$mk_module' already exists."
+  [[ $mk_email =~ ^[^[:space:]@]+@[^[:space:]@]+$ ]] || fail 'Invalid author email.'
+  [[ $mk_user =~ ^[a-zA-Z0-9_-]+$ ]] || fail 'Invalid GitHub owner.'
+  [[ $mk_repo =~ ^[a-zA-Z0-9_.-]+$ && $mk_repo != . && $mk_repo != .. ]] || fail 'Invalid repository name.'
 
   echo
   echo 'Replacing boilerplate.'
+  local file
+  git grep --cached -Ilz 'makenew' -- . ':!makenew.sh' ':!uv.lock' |
+    while IFS= read -r -d '' file; do
+      replace "$file" \
+        -e "s|makenew/pypackage|$mk_user/$mk_repo|g" \
+        -e "s|makenew-pypackage|$mk_slug|g" \
+        -e "s|makenew_pypackage|$mk_module|g"
+    done
+
+  replace README.md \
+    -e '/^<!-- makenew:start -->/,/^<!-- makenew:end -->/c\
+TODO
+' \
+    -e "s|^[$] cd pypackage|$ cd $mk_repo|" \
+    -e "s|Package skeleton for a Python module\.|$(escape "$mk_description")|" \
+    -e "s|^# Python Package Skeleton|# $(escape "$mk_title")|"
+  replace LICENSE.txt -e "s|Evan Sosenko|$(escape "$mk_author")|"
+  replace pyproject.toml \
+    -e 's/^version = ".*/version = "0.0.0"/' \
+    -e "s|^description = .*|description = \"$(escape_string "$mk_description")\"|" \
+    -e "s|^authors = .*|authors = [{ name = \"$(escape_string "$mk_author")\", email = \"$(escape_string "$mk_email")\" }]|"
+  replace makenew_pypackage/__init__.py \
+    -e "s|Package skeleton for a Python module\.|$(escape_string "$mk_description")|"
+
+  git mv makenew_pypackage "$mk_module"
 }
 
-check_env 'git read sed uv xargs'
+check_env
 makenew
 stage_env
 exit
