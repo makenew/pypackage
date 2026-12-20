@@ -107,19 +107,8 @@ jobs:
         with:
           name: build-${{ github.sha }}-${{ matrix.os }}-${{ matrix.python }}
           path: .
-      - name: Find wheels
-        uses: tj-actions/glob@v22
-        id: wheels
-        with:
-          files: '*.whl'
       - name: Install
-        run: pip install ${{ steps.wheels.outputs.paths }}
-      - name: Create main.py
-        uses: DamianReeves/write-file-action@v1.3
-        with:
-          write-mode: overwrite
-          path: main.py
-          contents: |
-            import makenew_pypackage
-      - name: Run
-        run: python main.py
+        shell: bash
+        run: python -m pip install ./*.whl
+      - name: Test import
+        run: python -I -c "import makenew_pypackage"
