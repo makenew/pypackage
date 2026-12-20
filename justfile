@@ -2,6 +2,7 @@ default: build
 
 @build:
     uv build --clear
+    uvx twine check --strict ./dist/*
 
 @format:
     uv run ruff check --fix
@@ -10,7 +11,6 @@ default: build
 @lint:
     uv run ruff check
     uv run ruff format --check
-    uv run rstcheck README.rst
 
 @test:
     uv run pytest --cov=./makenew_pypackage
