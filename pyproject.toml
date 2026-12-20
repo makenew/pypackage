@@ -22,6 +22,9 @@ dev = [
     "watchfiles>=1.3.0,<2",
 ]
 
+[tool.coverage.run]
+omit = ["**/*_test.py"]
+
 [tool.ruff]
 target-version = "py311"
 
