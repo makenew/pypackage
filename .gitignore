@@ -1,9 +1,6 @@
 # Temporary development files
 tmp
 
-# Environment versions file
-.versions
-
 # Local environment files
 .env.*
 !.env.example
